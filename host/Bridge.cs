@@ -633,7 +633,8 @@ class Bridge {
         "qa_record makes an MP4 video of a tab; qa_perf measures speed and memory. " +
         "A session controls only the tabs it claims; cleanup or disconnect closes them unless kept. " +
         "If policy.json is active, some tools work only on allowed sites (qa_session shows the policy). " +
-        "The agent's own confirmation and safety rules still apply. Do not silently fall back to another browser.";
+        "The agent's own confirmation and safety rules still apply. If a site blocks QA Chrome (a bot check or captcha), " +
+        "use the fallback your own instructions name, and tell the user which browser you used.";
 
     static object Tools() {
         var list = new List<Dictionary<string, object>>();

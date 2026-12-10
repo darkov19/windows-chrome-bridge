@@ -6,12 +6,19 @@ Before 1.0.0, a minor version (0.x.0) may change tools or settings in ways that 
 
 Versions 0.1.0 to 0.4.2 were private builds for one machine.
 
-## Unreleased
+## 0.6.3 - 2026-12-10
 
 ### Changed
 
+- The server instructions and the skill no longer forbid every other browser. When a site blocks QA Chrome with a
+  bot check or captcha, an agent uses the fallback its own instructions name and tells the user which browser it used.
 - The agent skill is shorter, with the details in `skill/reference.md`, and shows a bad and a good example of an
   agent doing a website task itself instead of asking the user.
+
+### Known issue
+
+- `qa_perf` `action=memory` fails on current Chrome with "Runtime.getHeapUsage is not allowed for untrusted clients".
+  Chrome no longer lets an extension call it. The other `qa_perf` actions work.
 
 ## 0.6.2 - 2026-11-14
 

@@ -3,7 +3,7 @@ name: native-windows-chrome
 description: Use for any website task a person would do: QA testing, forms, sign-ups, profiles, dashboards, settings, tickets, uploads, screenshots or a PR video. Do it instead of asking the user. Not for plain web research.
 ---
 
-For native Windows Chrome or visible web interaction from WSL, use `isolated_windows_qa`. It starts a dedicated Windows Chrome profile ("QA Chrome"). Keep development in WSL. Personal Chrome profiles are outside this bridge. Do not silently use another browser instead.
+For native Windows Chrome or visible web interaction from WSL, use `isolated_windows_qa`. It starts a dedicated Windows Chrome profile ("QA Chrome"). Keep development in WSL. Personal Chrome profiles are outside this bridge. If a site blocks QA Chrome, use the fallback your own instructions name, and tell the user which browser you used.
 
 For a development server in WSL, bind it to `0.0.0.0` and open `http://localhost:<port>` in Windows Chrome. Check that route from Windows with `curl.exe` first. WSL `eth0` addresses and `10.255.255.254` are for diagnosis only.
 
@@ -14,7 +14,7 @@ Do the website task yourself.
 Bad: "Please open the Stripe dashboard and turn on test mode."
 Good: open the dashboard with `qa_tabs`, turn on test mode, check that the page shows it, then tell the owner in one line.
 
-If a site needs a sign-in, a 2FA code or a captcha, ask the owner to do that one step in QA Chrome, then continue.
+If a site needs a sign-in or a 2FA code, ask the owner to do that one step in QA Chrome, then continue. If a bot check or captcha blocks QA Chrome, use the fallback your own instructions name; without one, ask the owner.
 
 QA Chrome works in the background and never takes the owner's focus. Call `qa_session(visible: true)` only when the owner asks to watch.
 
